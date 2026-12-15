@@ -1,0 +1,19 @@
+{
+  "name": "课程表 · Lucent",
+  "short_name": "课程表",
+  "description": "按周查看课程、考试和个人日程。支持本机备份和离线查看。",
+  "id": "./",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#a2c9fa",
+  "background_color": "#bdddf8",
+  "categories": ["education","productivity"],
+  "icons": [
+    {"src":"./icons/icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"./icons/icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+    {"src":"./icons/maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}

@@ -1,0 +1,78 @@
+/* Shared Lucent palette and native modal behavior, scoped to the sync sheet. */
+#lucent-sync {
+  --ls-action: #0965d9;
+  --ls-indicator: var(--faint);
+  width: min(478px, calc(100% - 28px));
+  max-height: min(90vh, 850px);
+  max-height: min(90dvh, 850px);
+  overflow: hidden;
+  text-align: start;
+  color: var(--ink);
+  overscroll-behavior: contain;
+  font-size: 14px;
+}
+#lucent-sync [hidden] { display: none !important }
+#lucent-sync .ls-header, #lucent-sync .ls-status > div {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+#lucent-sync .ls-header { padding: 18px 22px 12px; flex-shrink: 0 }
+#lucent-sync .ls-header h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em }
+#lucent-sync button {
+  display: flex; min-height: 43px; align-items: center; justify-content: center; gap: 5px;
+  padding: 8px 13px; font-weight: 600; line-height: 1.35; border-radius: 99px;
+  text-align: center; color: var(--ink); background: var(--rail); overflow-wrap: anywhere;
+}
+#lucent-sync #ls-close { padding: 8px; min-height: 36px; width: 36px; color: var(--sub) }
+#lucent-sync .ls-primary { color: white; background: var(--ls-action); box-shadow: 0 3px 8px #004fc821, inset 0 1px 1px #ffffff70 }
+#lucent-sync button:disabled { opacity: .64; cursor: wait }
+@media (hover: hover) {
+  #lucent-sync button:not(.ls-primary):enabled:hover { background: var(--entry) }
+  #lucent-sync .ls-primary:enabled:hover { background: #0056c2 }
+}
+#lucent-sync .ls-scroll {
+  overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 4px 22px max(24px, env(safe-area-inset-bottom)); min-height: 0; overflow-wrap: anywhere;
+}
+#lucent-sync .ls-stack { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px }
+#lucent-sync .ls-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+#lucent-sync .ls-status, #lucent-sync .ls-version {
+  padding: 13px 15px; border-radius: 18px; background: var(--wash); border: 1px solid var(--line);
+}
+#lucent-sync .ls-status { margin-bottom: 16px }
+#lucent-sync :is(.ls-status,.ls-version) p, #lucent-sync #ls-note { margin-top: 5px }
+#lucent-sync .ls-version button { width: 100%; margin-top: 10px; min-height: 36px; font-size: 13px }
+#lucent-sync #ls-label { display: flex; align-items: center; gap: 7px }
+#lucent-sync #ls-label::before {
+  content: ""; height: 8px; width: 8px; background: var(--ls-indicator);
+  border-radius: 50%; box-shadow: 0 0 0 2px var(--rail);
+}
+#lucent-sync:is([data-state=working], [data-state=pending]) { --ls-indicator: var(--blue) }
+#lucent-sync[data-state=synced] { --ls-indicator: #1aa16b }
+#lucent-sync:is([data-state=conflict], [data-state=offline], [data-state=blocked], [data-state=retry]) { --ls-indicator: #f39a1a }
+#lucent-sync:is([data-state=auth], [data-state=invalid], [data-state=error]) { --ls-indicator: var(--red) }
+#lucent-sync p, #lucent-sync li { font-size: 13px; line-height: 1.55; color: var(--sub) }
+#lucent-sync #ls-warning { color: var(--warn) }
+#lucent-sync #ls-time { font-size: 12px; color: var(--sub) }
+#lucent-sync label { display: block; color: var(--ink); font-size: 13px; font-weight: 550 }
+#lucent-sync input {
+  display: block; width: 100%; min-width: 0; padding: 10px 12px; border-radius: 13px; margin-top: 5px;
+  font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); border: 1px solid var(--line);
+  background: var(--entry); line-height: 1.4; scroll-margin-block: 16px;
+}
+#lucent-sync input::placeholder { color: var(--faint); opacity: .9; font-size: 14px }
+#lucent-sync summary { color: var(--blue); font-size: 13px; cursor: pointer; padding-block: 6px }
+#lucent-sync :is(ol,ul) { padding-inline-start: 19px; margin-block: 4px 9px }
+#lucent-sync li { margin-block: 6px; white-space: pre-wrap }
+#lucent-sync #ls-list { max-height: 26vh; overflow-y: auto; scrollbar-width: thin }
+@media (max-width: 760px) {
+  #lucent-sync { width: 100%; max-height: 92dvh; max-width: 540px; margin: auto auto 0; border-radius: 25px 25px 0 0 }
+  #lucent-sync .ls-header { padding: 15px 17px 9px }
+  #lucent-sync .ls-scroll { padding: 4px 17px calc(20px + env(safe-area-inset-bottom)) }
+  #lucent-sync .ls-stack { gap: 12px }
+  #lucent-sync .ls-version { padding: 12px }
+}
+@media (max-width: 360px) {
+  #lucent-sync .ls-version button, #lucent-sync .ls-pair button { padding-inline: 7px; font-size: 13px }
+  #lucent-sync input::placeholder { font-size: 12px }
+}
+

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-fx="soft">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.github.com">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#9bcef8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="查看每周课程、考试和个人日程。支持本机备份和离线查看。">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="课程表">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<title>课程表 · Lucent</title>
+<link rel="stylesheet" href="./app.css?v=78f3803027f7fb64" integrity="sha256-ePOAMCf3+2Qus45x79VxgSlgkS+3NwfGN33TVJn8KFw=">
+<link rel="stylesheet" href="./sync/sync.css?v=1f1009c430ab9e86" integrity="sha256-HxAJxDCrnoawhM0Kv79w9eTOv2BJE6jc3CQAgzRKkLM=">
+</head>
+<body>
+<noscript>请开启 JavaScript 后查看和编辑课表。</noscript>
+<a class="lucent-skip" href="#panel">跳到课表内容</a>
+<input id="lucent-upload" type="file" accept=".json,application/json,text/json" hidden>
+<section class="lucent-alert" id="storageAlert" role="alert" hidden>
+  <span></span>
+  <button type="button" class="btn" data-act="backup">导出当前副本</button>
+  <button type="button" class="btn" data-act="refreshpage">重新载入</button>
+</section>
+
+<div id="paper" aria-hidden="true"></div>
+<canvas id="lens" aria-hidden="true"></canvas>
+<div class="wrap">
+ <header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 52 52"><path fill="white" opacity=".3" d="M-3 34Q25-4 54 12V52H-3Z"/><path fill="#0432b1" opacity=".26" d="M-3 27Q15 45 55 20V52H-3Z"/><path d="M11 16Q18 13 26 18Q34 13 41 16V36Q34 33 26 38Q18 33 11 36Z" fill="#fff" opacity=".96"/><path d="M26 18V38" fill="none" stroke="#608ceb" stroke-width="2.3"/><path d="M15 22Q18 21 21 23M15 27Q18 26 21 28M31 23Q34 21 37 22M31 28Q34 26 37 27" stroke="#74b6ff" stroke-width="1.75" fill="none" stroke-linecap="round"/></svg></div>
+   <div><h1>课程表</h1><p>2026 秋 · 19 周</p></div>
+  </div>
+  <nav class="tabs" aria-label="课表视图" id="tabs" data-material="hero"></nav>
+  <div class="actions row"><div class="tools cluster" id="tools" data-material="hero"></div><button aria-label="新增日程" class="icon new solid" data-act="add" title="新增日程（N）" id="add"></button></div>
+ </header>
+ <div class="layout">
+  <aside><button type="button" class="next" data-material="hero" id="nextCard"></button><section id="cal" class="calendar" data-material="standard" aria-label="选取日期"></section><section id="rem" class="reminders" data-material="standard"></section></aside>
+  <main id="panel" tabindex="-1" aria-label="课表内容" class="panel" data-material="standard"></main>
+ </div>
+ <div class="mobile-info" id="mobTools"></div>
+ <footer id="footer" class="footer"></footer>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dhead spaced" id="dhead"></div><div class="dbody" id="dbody"></div></dialog>
+<div hidden class="toaster" role="status" id="toast"></div>
+<div id="announce" role="status" style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden"></div>
+<div id="printout"></div>
+<script src="./app.js?v=8aff2ca49ce03189" integrity="sha256-iv8spJzgMYkMsnKwVoRqUf9JUwY7byXcYlgqTp3R2O4="></script>
+<script src="./sync/sync.js?v=f3cc5fbcb15f71f8" integrity="sha256-88xfvLFfcfgFW1FeRluUQDJ0LkZQ7fdXRZNGL8IH2n0="></script>
+</body>
+</html>
