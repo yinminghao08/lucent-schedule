@@ -1213,4 +1213,30 @@ if (window.isSecureContext && 'serviceWorker' in navigator) {
   }).catch(()=>{hasOffline=false;updateOfflineLabel()});
 }
 window.addEventListener('load',()=>{updateOfflineLabel();updateSyncLabel()},{once:true});
+
+async function openSchedule() {
+  if (!location.hash.startsWith('#v3=') || BASE.length || Object.keys(changes).length) return;
+  try {
+    const payload = location.hash.slice(4);
+    if (payload.length > 500000) throw Error();
+    const bytes = Uint8Array.from(atob(payload.replaceAll('-', '+').replaceAll('_', '/')), x=>x.charCodeAt(0));
+    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+    const parts = [];
+    let size = 0;
+    while (true) {
+      const {value,done} = await reader.read();
+      if (done) break;
+      if ((size += value.length) > 700000) { await reader.cancel(); throw Error(); }
+      parts.push(value);
+    }
+    const data = validateSnapshot(JSON.parse(await new Blob(parts).text()));
+    if (data.base.length && !BASE.length && !Object.keys(changes).length) {
+      persist(data);
+      history.replaceState(null, '', location.pathname + location.search);
+      location.reload();
+    }
+  } catch { toast('无法打开课表，请用新版浏览器打开完整链接，并允许浏览器保存数据。'); }
+}
+window.addEventListener('hashchange', openSchedule);
+openSchedule();
 })();
